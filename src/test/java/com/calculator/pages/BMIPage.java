@@ -27,6 +27,11 @@ public class BMIPage
 	    By calculateButton = By.xpath("//input[@value='Calculate']");
 	    By bmiResult = By.className("bigtext");
 	    
+	 // Metric Units
+	    By metricTab = By.linkText("Metric Units");
+	    By heightCm = By.id("cheightmeter");
+	    By weightKg = By.id("ckg");
+	    
 	    // ===================== Methods =====================
 
 	    // Age enter करतो
@@ -38,9 +43,8 @@ public class BMIPage
 	    // Female select करतो
 	    public void selectFemale() 
 	    {
-	    	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-	    	By femaleRadio = By.xpath("//span[@class='rbmark']");	    }
+	    	 driver.findElement(By.xpath("//span[@class='rbmark']")).click();	    }
 
 	    // Height (Feet)
 	    public void enterHeightFeet(String feet) {
@@ -65,9 +69,23 @@ public class BMIPage
 	        driver.findElement(calculateButton).click();
 	    }
 	    public String getBMIResult() {
+	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	        wait.until(driver -> driver.findElement(bmiResult).isDisplayed());
 	        return driver.findElement(bmiResult).getText();
 	    }
-	    
+	    public void clickMetricTab() {
+	        driver.findElement(metricTab).click();
+	    }
+
+	    public void enterHeightCm(String cm) {
+	        driver.findElement(heightCm).clear();
+	        driver.findElement(heightCm).sendKeys(cm);
+	    }
+
+	    public void enterWeightKg(String kg) {
+	        driver.findElement(weightKg).clear();
+	        driver.findElement(weightKg).sendKeys(kg);
+	    }
 	
 	
 }

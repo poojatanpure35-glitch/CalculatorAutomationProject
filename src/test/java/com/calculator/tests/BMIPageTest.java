@@ -29,6 +29,29 @@ public class BMIPageTest extends BaseClass
 		    Assert.assertTrue(result.contains("27.5"));
 
 	    }
+	 @Test
+	 public void verifyMetricUnitsBMICalculation() {
+
+	     HomePage home = new HomePage(driver);
+	     home.clickBMICalculator();
+
+	     BMIPage bmi = new BMIPage(driver);
+
+	     bmi.clickMetricTab();
+
+	     bmi.enterAge("23");
+	     bmi.selectFemale();
+	     bmi.enterHeightCm("165");
+	     bmi.enterWeightKg("65");
+
+	     bmi.clickCalculate();
+
+	     String result = bmi.getBMIResult();
+
+	     System.out.println(result);
+
+	     Assert.assertTrue(result.contains("23"));
+	 }
 	 
 		}
 
