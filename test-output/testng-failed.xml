@@ -5,7 +5,7 @@
     <classes>
       <class name="com.calculator.tests.BMIPageTest">
         <methods>
-          <include name="verifyUSUnitsBMICalculation"/>
+          <include name="verifyMetricUnitsBMICalculation"/>
           <include name="tearDown"/>
           <include name="setup"/>
         </methods>
